@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+requests
+recipe-scrapers
+python-dotenv
+truststore

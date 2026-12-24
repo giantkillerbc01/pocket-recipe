@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Pocket Recipe</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2C3A47">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="main-nav" class="main-nav">
+    <button id="nav-search" class="nav-btn active">Search</button>
+    <button id="nav-saved" class="nav-btn">My Recipes</button>
+  </nav>
+
+  <!-- HOME / SEARCH SCREEN -->
+  <section id="screen-home" class="screen">
+    <h1>Pocket Recipe</h1>
+
+    <div class="search-row">
+      <input type="search" id="search-box" placeholder="Search a recipe (e.g. chicken dip cream cheese)">
+      <button id="search-go" class="btn-primary">Search</button>
+    </div>
+
+    <div class="category-buttons" id="category-buttons">
+      <button class="cat-btn" data-word="dessert">Dessert</button>
+      <button class="cat-btn" data-word="main dish">Main Dish</button>
+      <button class="cat-btn" data-word="side">Side</button>
+      <button class="cat-btn" data-word="dip">Dip</button>
+      <button class="cat-btn" data-word="chicken">Chicken</button>
+      <button class="cat-btn" data-word="easy">Easy</button>
+    </div>
+
+    <p id="search-status" class="search-status" hidden></p>
+    <div id="search-results" class="results-grid"></div>
+
+    <details class="paste-section">
+      <summary>Paste a recipe instead</summary>
+      <textarea id="paste-box" placeholder="Paste recipe text here..."></textarea>
+      <button id="paste-go" class="btn-primary">Show Recipe</button>
+    </details>
+  </section>
+
+  <!-- MY RECIPES SCREEN -->
+  <section id="screen-myrecipes" class="screen" hidden>
+    <h1>My Recipes</h1>
+
+    <div class="category-buttons" id="my-category-buttons"></div>
+
+    <div class="add-category-row">
+      <input type="text" id="new-category-input" placeholder="Add a category (e.g. Christmas)">
+      <button id="add-category-btn" class="btn-plain">Add</button>
+    </div>
+
+    <div id="saved-list" class="results-grid"></div>
+
+    <div class="backup-restore-row">
+      <button id="backup-btn" class="btn-plain">Back up my recipes</button>
+      <button id="restore-btn" class="btn-plain">Restore from backup</button>
+      <input type="file" id="restore-file-input" accept="application/json" hidden>
+    </div>
+  </section>
+
+  <!-- RECIPE SCREEN -->
+  <section id="screen-recipe" class="screen" hidden>
+    <div class="recipe-toolbar">
+      <button id="back-btn" class="btn-plain">&larr; Back</button>
+      <div class="recipe-actions">
+        <button id="save-btn" class="btn-plain">Save</button>
+        <button id="email-btn" class="btn-plain">Email</button>
+      </div>
+      <div class="text-size-controls">
+        <button id="font-smaller" class="btn-plain" aria-label="Smaller text">A-</button>
+        <button id="font-bigger" class="btn-plain" aria-label="Bigger text">A+</button>
+      </div>
+    </div>
+
+    <div id="wake-lock-msg" class="wake-lock-msg" hidden></div>
+    <p id="r-error" class="search-status" hidden></p>
+
+    <h1 id="r-title"></h1>
+    <p id="r-meta" class="recipe-meta"></p>
+
+    <h2 id="r-ingredients-heading">Ingredients</h2>
+    <ul id="r-ingredients" class="checklist"></ul>
+
+    <h2 id="r-steps-heading">Steps</h2>
+    <ol id="r-steps" class="checklist"></ol>
+
+    <p id="r-link-wrap"><a id="r-link" href="#" target="_blank" rel="noopener">Open original page</a></p>
+  </section>
+
+  <!-- SAVE DIALOG -->
+  <div id="save-dialog" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2>Save to which categories?</h2>
+      <div id="save-category-checks" class="save-category-checks"></div>
+      <div class="add-category-row">
+        <input type="text" id="save-new-category-input" placeholder="Add a new category">
+        <button id="save-add-category-btn" class="btn-plain">Add</button>
+      </div>
+      <div class="modal-actions">
+        <button id="save-cancel-btn" class="btn-plain">Cancel</button>
+        <button id="save-confirm-btn" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="paste-parser.js"></script>
+  <script src="storage.js"></script>
+  <script src="recipe-view.js"></script>
+  <script src="search.js"></script>
+  <script src="save-dialog.js"></script>
+  <script src="my-recipes.js"></script>
+  <script src="email.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

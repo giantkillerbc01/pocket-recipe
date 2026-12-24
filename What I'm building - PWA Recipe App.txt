@@ -1,0 +1,83 @@
+What I'm building - PWA Recipe App
+
+A very simple recipe app for my phone. It is a PWA (a website that installs on the home screen like an app). I find a recipe, cook from the screen, save it by category, and email it if I want to. No printing.
+
+My family uses it first. I may open it to the public later. It must work well on both iPhone and Android.
+
+Simpler is always better. If a feature makes the app harder to use, tell me and propose a simpler way.
+
+Before you write code
+Show me a short plan: the screens, the files, and how data moves from search to screen.
+Tell me anything below that is a bad idea, will cost money, or will not work on a phone.
+If a PWA is the wrong tool, say so and propose a simpler complete system.
+Wait for my OK.
+Features
+
+Search
+
+One large search box. I can type a recipe name ("easy banana pudding") or key words ("chicken dip cream cheese").
+For voice, I will use the microphone on the phone keyboard. Do not build custom speech recognition.
+Category buttons: Dessert, Main Dish, Side, Dip, Chicken, Easy. Tapping one adds that word to the search. I can tap more than one.
+Show about 10 results: title, website name, and photo if there is one.
+
+Recipe screen
+
+Show only the title, servings, time, ingredients, steps, and a link to the original page. No ads. No life story.
+Buttons to make text bigger and smaller. Remember my choice.
+Pinch-to-zoom must still work.
+Keep the screen awake while a recipe is open (Screen Wake Lock API). If that fails, show one line telling me how to change Auto-Lock in phone settings.
+Tapping an ingredient or step crosses it off.
+
+Email
+
+One "Email this recipe" button. Use the phone's share sheet, with a mailto link as backup.
+The button is on every recipe: search results, pasted, and saved.
+I choose who gets it in my own mail app.
+Send plain text (title, ingredients, steps) plus the original link, if there is one. The reader does not need the app.
+Test with a long recipe to make sure nothing gets cut off.
+The app never stores email passwords.
+
+Facebook and other places
+
+Do not scrape Facebook or log in to it.
+Add a "Paste a recipe" box. I copy the text from Facebook or anywhere else, and the app shows it on the same clean recipe screen.
+
+Saved recipes
+
+A "Save" button. It asks which categories to file the recipe under. I can pick more than one.
+Start with the same category buttons used for search. Let me add my own (example: "Christmas").
+"My Recipes" shows the category buttons. Tapping one shows the saved recipes in it.
+Saved recipes are stored on each phone (IndexedDB) and open without internet. Ask the browser for persistent storage.
+"Back up" and "Restore" buttons that save all recipes to one file and load them again, so a new or reset phone does not lose them.
+On first visit, show how to add the app to the home screen: one version for iPhone, one for Android. Ask users to do this before saving.
+Technical choices
+Backend: Python with FastAPI. Keep it small.
+Frontend: plain HTML, CSS, and JavaScript. No framework.
+Web search: Brave Search API. Keep the API key on the server, never in the phone code. Add a monthly call limit so I don't get a surprise bill.
+Reading recipes: use the structured recipe data on the page (schema.org), for example with the recipe-scrapers Python library. If a page cannot be read, give me an "Open original page" button. Never guess or invent ingredients or amounts.
+The server only fetches public web addresses. Block local and private network addresses.
+No user accounts. No database on the server.
+Each person sees only the recipes saved on their own phone. No syncing. Sharing is by email. Someone with the app can use "Paste a recipe" to save what they receive.
+Ready for the public later (do not build yet)
+Keep the design able to add a search limit per visitor.
+Always show the source website and link.
+Before any public release, remind me to check search costs and the rules for showing other sites' recipes.
+Hosting: I have a VPS. It needs HTTPS.
+Build order
+
+Build one step. Show me how to test it on my phone. Wait.
+
+Paste a recipe, then the clean screen, text size, and screen awake.
+Search and open a real result.
+Category buttons.
+Save by category, offline, backup and restore.
+Email.
+
+Test every step on both an iPhone and an Android phone.
+
+Done means
+A first-time user can find and open banana pudding in under 30 seconds with no instructions.
+I can read it from the kitchen counter.
+My wife can save a recipe to a category and find it again without help.
+Tested with 10 real searches. Tell me which sites failed.
+Explain things to me at a high school level.

@@ -1,0 +1,7 @@
+backend/.env
+backend/search_count.json
+backend/__pycache__
+**/__pycache__
+.git
+.gitignore
+*.md
